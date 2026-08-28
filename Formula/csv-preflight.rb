@@ -10,6 +10,7 @@ class CsvPreflight < Formula
 
   def install
     libexec.install "cli.mjs"
+    chmod 0755, libexec/"cli.mjs"
     bin.install_symlink libexec/"cli.mjs" => "csv-preflight"
   end
 
