@@ -1,0 +1,25 @@
+name: Test formula
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Add formula to an isolated tap
+        run: |
+          brew tap-new softpeanut/test-tap
+          cp Formula/csv-preflight.rb "$(brew --repository softpeanut/test-tap)/Formula/csv-preflight.rb"
+      - name: Install and test
+        run: |
+          brew install softpeanut/test-tap/csv-preflight
+          csv-preflight --help
+          brew test softpeanut/test-tap/csv-preflight
